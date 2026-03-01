@@ -1,0 +1,63 @@
+"""
+NFT collection metadata
+"""
+type Collection @entity {
+  id: Bytes!          # Contract address
+  name: String!
+  symbol: String!
+  totalMinted: BigInt!
+  uniqueOwners: BigInt!
+  tokens: [Token!]! @derivedFrom(field: "collection")
+}
+
+"""
+Individual NFT token
+"""
+type Token @entity {
+  id: ID!             # "{collectionAddress}-{tokenId}"
+  tokenId: BigInt!
+  collection: Collection!
+  owner: Account!
+  uri: String
+  mintedAt: BigInt!
+  phase: BigInt!      # 1 = allowlist, 2 = public
+  transfers: [Transfer!]! @derivedFrom(field: "token")
+}
+
+"""
+Wallet account — tracks mint count for leaderboard
+"""
+type Account @entity {
+  id: Bytes!          # Wallet address
+  mintCount: BigInt!
+  tokens: [Token!]! @derivedFrom(field: "owner")
+  transfersFrom: [Transfer!]! @derivedFrom(field: "from")
+  transfersTo: [Transfer!]! @derivedFrom(field: "to")
+  mints: [MintEvent!]! @derivedFrom(field: "minter")
+}
+
+"""
+ERC-721 Transfer event (immutable)
+"""
+type Transfer @entity(immutable: true) {
+  id: Bytes!
+  token: Token!
+  from: Account!
+  to: Account!
+  blockNumber: BigInt!
+  blockTimestamp: BigInt!
+  transactionHash: Bytes!
+}
+
+"""
+ArbiDrop Mint event — records minter, tokenId, and phase
+"""
+type MintEvent @entity(immutable: true) {
+  id: Bytes!
+  minter: Account!
+  tokenId: BigInt!
+  phase: BigInt!
+  blockNumber: BigInt!
+  blockTimestamp: BigInt!
+  transactionHash: Bytes!
+}

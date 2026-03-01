@@ -1,0 +1,5 @@
+{
+  "extends": "@graphprotocol/graph-ts/tsconfig.json",
+  "compilerOptions": { "outDir": "build" },
+  "include": ["src/**/*.ts"]
+}

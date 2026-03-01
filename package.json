@@ -1,0 +1,14 @@
+{
+  "name": "arbidrop",
+  "version": "1.0.0",
+  "private": true,
+  "workspaces": ["packages/frontend", "packages/indexer", "packages/oracle"],
+  "scripts": {
+    "dev":      "npm run dev       --workspace=packages/frontend",
+    "build":    "npm run build     --workspace=packages/frontend",
+    "contract:test": "cd packages/contract && cargo test",
+    "contract:deploy": "cd packages/contract && bash deploy.sh",
+    "indexer:deploy": "npm run deploy --workspace=packages/indexer",
+    "oracle:deploy": "npm run deploy --workspace=packages/oracle"
+  }
+}
